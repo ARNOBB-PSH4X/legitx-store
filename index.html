@@ -1,0 +1,4064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEGITX STORE | Premium Game Tools & Mods</title>
+    <!-- Google Fonts: Orbitron & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Reset & Variable Definitions */
+        :root {
+            --bg-color: #060101;
+            --bg-darker: #010000;
+            --bg-glass: rgba(10, 2, 2, 0.78);
+            --bg-glass-hover: rgba(18, 4, 4, 0.92);
+            --border-glow: rgba(255, 0, 50, 0.08);
+            --border-glow-hover: rgba(255, 0, 50, 0.28);
+            
+            --primary: #ff003c;
+            --primary-glow: rgba(255, 0, 60, 0.45);
+            --accent-cyan: #ff003c;
+            --accent-cyan-glow: rgba(255, 0, 60, 0.45);
+            --accent-green: #00ff66;
+            --accent-green-glow: rgba(0, 255, 102, 0.4);
+            --accent-pink: #ff3b30;
+            --accent-pink-glow: rgba(255, 59, 48, 0.45);
+            --accent-purple: #800000;
+            --accent-purple-glow: rgba(128, 0, 0, 0.45);
+            
+            --text-main: #fcfcfd;
+            --text-muted: #9c9ca3;
+            
+            --font-display: 'Orbitron', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Prevent Chrome Autofill from forcing light backgrounds on forms */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover, 
+        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 30px #080812 inset !important;
+            -webkit-text-fill-color: #fff !important;
+            border-color: var(--accent-cyan) !important;
+        }
+
+        /* Tactical grid lines background overlay */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: 50px 50px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Glowing background accents */
+        .ambient-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(160px);
+            z-index: -3;
+            opacity: 0.35;
+            animation: pulse-glow 15s infinite alternate ease-in-out;
+        }
+        .glow-1 {
+            top: -15%;
+            left: -10%;
+            background: var(--accent-purple);
+        }
+        .glow-2 {
+            bottom: -15%;
+            right: -10%;
+            background: var(--accent-cyan);
+            animation-delay: -5s;
+        }
+        .glow-3 {
+            top: 40%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 400px;
+            background: var(--accent-pink);
+            opacity: 0.12;
+            animation-delay: -8s;
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.25; }
+            100% { transform: scale(1.15) translate(5%, 5%); opacity: 0.45; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-darker);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 0, 60, 0.25);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+            box-shadow: 0 0 8px var(--primary-glow);
+        }
+
+        /* Navigation Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(1, 1, 3, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 0.85rem 2rem;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            border: 2px solid var(--accent-cyan);
+            object-fit: cover;
+            box-shadow: 0 0 15px var(--accent-cyan-glow);
+            transition: var(--transition-bounce);
+        }
+
+        .brand-logo-container:hover .brand-logo {
+            transform: scale(1.08) rotate(5deg);
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 15px var(--accent-pink-glow);
+        }
+
+        .brand-name {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: 1.45rem;
+            letter-spacing: 1.5px;
+            background: linear-gradient(90deg, #fff 10%, var(--accent-cyan) 50%, var(--accent-pink) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 0.5rem 0;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-main);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-pink));
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .community-btn {
+            background: linear-gradient(135deg, #ff003c, #ff5e00);
+            color: #fff;
+            text-decoration: none;
+            padding: 0.65rem 1.3rem;
+            border-radius: 8px;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.85rem;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 15px rgba(255, 0, 60, 0.25);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .community-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 0, 60, 0.45);
+            filter: brightness(1.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 8rem 2rem 6rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(255, 0, 60, 0.12) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 0, 60, 0.08);
+            border: 1px solid rgba(255, 0, 60, 0.25);
+            color: #ff003c;
+            padding: 0.5rem 1.4rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.15);
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 4.5rem;
+            font-weight: 950;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1.5px;
+            background: linear-gradient(135deg, #fff 25%, #ff003c 70%, #ff7b00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 750px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+        }
+
+        .hero-ctas {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 4.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff003c, #ff7b00);
+            color: #fff;
+            border: none;
+            padding: 1.05rem 2.2rem;
+            border-radius: 12px;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 5px 25px rgba(255, 0, 60, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 0, 60, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(18, 4, 4, 0.6);
+            border: 1px solid rgba(255, 0, 60, 0.2);
+            color: var(--text-main);
+            padding: 1.05rem 2.2rem;
+            border-radius: 12px;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-secondary:hover {
+            border-color: #ff003c;
+            box-shadow: 0 5px 25px rgba(255, 0, 60, 0.25);
+            transform: translateY(-3px);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: rgba(15, 3, 3, 0.6);
+            border: 1px solid rgba(255, 0, 60, 0.12);
+            padding: 1.75rem;
+            border-radius: 16px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: var(--transition-smooth);
+            box-shadow: inset 0 0 15px rgba(255, 0, 60, 0.02), 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .stat-card:hover {
+            border-color: #ff003c;
+            transform: translateY(-5px);
+            box-shadow: inset 0 0 15px rgba(255, 0, 60, 0.08), 0 12px 35px rgba(255, 0, 60, 0.2);
+        }
+
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 950;
+            background: linear-gradient(135deg, #fff, #ff003c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 15px rgba(255, 0, 60, 0.15);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        /* Search & Filters Section */
+        .filter-section {
+            max-width: 1400px;
+            margin: 5rem auto 2.5rem;
+            padding: 0 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title span {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .search-input {
+            width: 100%;
+            background: rgba(18, 4, 4, 0.65);
+            border: 2px solid rgba(255, 0, 60, 0.15);
+            padding: 0.9rem 1.25rem 0.9rem 3.2rem;
+            border-radius: 12px;
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 0, 60, 0.45);
+            background: rgba(28, 6, 6, 0.85);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            pointer-events: none;
+            font-size: 1.15rem;
+            text-shadow: 0 0 8px rgba(255, 0, 60, 0.5);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.85rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            scrollbar-width: none;
+        }
+        .filter-buttons::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-tab {
+            background: rgba(18, 4, 4, 0.6);
+            border: 1px solid rgba(255, 0, 60, 0.15);
+            padding: 0.75rem 1.8rem;
+            border-radius: 10px;
+            color: var(--text-muted);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.75px;
+            backdrop-filter: blur(8px);
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .filter-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.08),
+                transparent
+            );
+            transition: 0.5s;
+        }
+
+        .filter-tab:hover::before {
+            left: 100%;
+        }
+
+        .filter-tab:hover {
+            color: var(--text-main);
+            border-color: rgba(255, 0, 60, 0.45);
+            box-shadow: 0 4px 15px rgba(255, 0, 60, 0.1);
+        }
+
+        .filter-tab.active {
+            background: linear-gradient(135deg, #ff003c, #ff3b30);
+            color: #fff;
+            border-color: #ff003c;
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.45);
+        }
+
+        .filter-count {
+            background: rgba(0, 0, 0, 0.35);
+            font-size: 0.75rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 900;
+            color: inherit;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .filter-tab.active .filter-count {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Products Grid */
+        .products-section {
+            max-width: 1400px;
+            margin: 0 auto 6rem;
+            padding: 0 2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* High-End Product Card Upgrades */
+        .product-card {
+            position: relative;
+            background: rgba(12, 3, 3, 0.75);
+            border: 1px solid rgba(255, 0, 60, 0.12);
+            border-radius: 16px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 0, 60, 0.02);
+        }
+
+        /* Card shine animation overlay */
+        .product-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 30%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.13);
+            transform: rotate(30deg);
+            transition: none;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .product-card:hover::after {
+            left: 150%;
+            opacity: 1;
+            transition: left 0.8s ease-in-out;
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 45px -10px var(--primary-glow), 0 10px 20px rgba(0,0,0,0.6);
+        }
+
+        /* Subtle indicator corner tag */
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, transparent 50%, var(--primary) 50%);
+            opacity: 0.15;
+            transition: opacity 0.3s ease;
+            z-index: 2;
+        }
+        
+        .product-card:hover::before {
+            opacity: 0.8;
+        }
+
+        .product-card.card-clicking {
+            transform: scale(0.96) translateY(-4px);
+            transition: transform 0.08s ease;
+        }
+
+        .product-card-banner {
+            position: relative;
+            height: 205px;
+            overflow: hidden;
+            background: #000;
+            border-bottom: 1px solid rgba(255, 0, 60, 0.1);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .product-badge-group {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            right: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .p-badge {
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: 0.75px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .badge-cat {
+            background: rgba(6, 1, 1, 0.9);
+            color: #fff;
+            border-color: rgba(255, 0, 60, 0.2);
+        }
+
+        .status-undetected {
+            background: rgba(0, 255, 102, 0.12);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+            text-shadow: 0 0 8px rgba(0, 255, 102, 0.5);
+        }
+
+        .status-active {
+            background: rgba(0, 240, 255, 0.12);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+        }
+
+        .product-body {
+            padding: 1.65rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            background: linear-gradient(180deg, rgba(10, 2, 2, 0) 0%, rgba(18, 3, 3, 0.5) 100%);
+        }
+
+        .product-title {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 900;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+            color: #fff;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        .product-card:hover .product-title {
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(255, 0, 60, 0.25);
+        }
+
+        .product-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 2.8rem;
+        }
+
+        .product-specs {
+            list-style: none;
+            margin-bottom: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            border-top: 1px dashed rgba(255, 0, 60, 0.15);
+            padding-top: 1.25rem;
+        }
+
+        .product-specs li {
+            font-size: 0.88rem;
+            color: #b5b5c9;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), color 0.3s;
+            padding: 0.2rem 0;
+        }
+
+        .product-card:hover .product-specs li {
+            transform: translateX(8px);
+            color: #fff;
+        }
+
+        .product-specs li::before {
+            content: '✦';
+            color: var(--primary);
+            font-size: 0.9rem;
+            text-shadow: 0 0 5px var(--primary-glow);
+        }
+
+        .product-footer {
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 1.15rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .price-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .price-value {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-grow: 1;
+            max-width: 68%;
+        }
+
+        .card-demo-btn {
+            background: rgba(255, 0, 60, 0.06);
+            border: 1px solid rgba(255, 0, 60, 0.3);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 8px;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0 0.65rem;
+            height: 42px;
+            white-space: nowrap;
+        }
+
+        .card-demo-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .card-buy-btn {
+            flex-grow: 1;
+            height: 42px;
+            background: linear-gradient(135deg, #ff003c, #ff7b00);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(255, 0, 60, 0.25);
+        }
+
+        .card-buy-btn:hover {
+            box-shadow: 0 0 18px rgba(255, 0, 60, 0.5);
+            filter: brightness(1.1);
+        }
+
+        /* Unified Premium Interactive Purchase Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(1, 1, 3, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 1.5rem;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-container {
+            background: var(--bg-darker);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            max-width: 950px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.92);
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-overlay.open .modal-container {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            z-index: 10;
+            transition: var(--transition-smooth);
+        }
+
+        .close-modal:hover {
+            background: var(--accent-pink);
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 10px var(--accent-pink-glow);
+        }
+
+        .modal-content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            height: 100%;
+        }
+
+        .modal-media {
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            min-height: 450px;
+        }
+
+        .modal-media img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .modal-details-pane {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .modal-info {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(6, 6, 14, 0.25);
+        }
+
+        .modal-cat-badge {
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            align-self: flex-start;
+            margin-bottom: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-title {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 0.65rem;
+        }
+
+        .modal-status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            box-shadow: 0 0 8px var(--accent-green);
+        }
+
+        .modal-status-text {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--accent-green);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .specs-list-title {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            border-top: 1px dashed rgba(255, 0, 60, 0.15);
+            padding-top: 1.25rem;
+        }
+
+        .modal-features li {
+            font-size: 0.88rem;
+            color: #b5b5c9;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            line-height: 1.5;
+            transition: transform 0.3s ease, color 0.3s;
+        }
+
+        .modal-features li:hover {
+            transform: translateX(6px);
+            color: #fff;
+        }
+
+        .modal-features li::before {
+            content: '✦';
+            color: var(--primary);
+            font-size: 0.9rem;
+            text-shadow: 0 0 5px var(--primary-glow);
+        }
+
+        /* Dynamic Checkout Form Inside Modal */
+        .checkout-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkout-title span {
+            color: var(--accent-cyan);
+        }
+
+        .checkout-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-group label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        /* Segmented Custom Selector for Plans */
+        .plans-segment-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            max-height: 180px;
+            overflow-y: auto;
+            padding-right: 0.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.65rem;
+            border-radius: 8px;
+        }
+
+        /* Scrollbar styling for custom segments */
+        .plans-segment-grid::-webkit-scrollbar {
+            width: 4px;
+        }
+        .plans-segment-grid::-webkit-scrollbar-thumb {
+            background: rgba(0, 240, 255, 0.3);
+            border-radius: 2px;
+        }
+
+        .plan-segment-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            padding: 0.75rem 0.95rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            user-select: none;
+        }
+
+        .plan-segment-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(0, 240, 255, 0.4);
+        }
+
+        .plan-segment-card.active {
+            background: rgba(0, 240, 255, 0.06);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.15);
+        }
+
+        .plan-seg-label {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #fff;
+        }
+
+        .plan-seg-price {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: var(--accent-cyan);
+        }
+
+        /* Segmented Custom Selector for Payments */
+        .payments-segment-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 0.35rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .payment-segment-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            padding: 0.65rem 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-align: center;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+        }
+
+        .payment-segment-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .payment-segment-btn.active[data-method="bkash"] {
+            background: rgba(255, 0, 127, 0.15);
+            border-color: var(--accent-pink);
+            color: #fff;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+        }
+
+        .payment-segment-btn.active[data-method="nagad"] {
+            background: rgba(255, 162, 0, 0.15);
+            border-color: #ffa200;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(255, 162, 0, 0.2);
+        }
+
+        .payment-segment-btn.active[data-method="binance"] {
+            background: rgba(0, 240, 255, 0.15);
+            border-color: var(--accent-cyan);
+            color: #fff;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+
+        .form-group input {
+            background: rgba(8, 8, 18, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            padding: 0.75rem 0.9rem;
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3), 0 0 10px rgba(0, 240, 255, 0.15);
+        }
+
+        /* Payment Detail Screen Box */
+        .payment-info-box {
+            background: rgba(8, 8, 18, 0.5);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            border-radius: 8px;
+            padding: 0.95rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            position: relative;
+            box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6);
+            transition: var(--transition-smooth);
+        }
+
+        .pay-details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .pay-target-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .pay-target-val {
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .copy-badge-btn {
+            background: var(--accent-cyan);
+            color: #010103;
+            border: none;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+        }
+
+        .copy-badge-btn:hover {
+            filter: brightness(1.2);
+            transform: scale(1.05);
+        }
+
+        .pay-guide-msg {
+            font-size: 0.75rem;
+            color: #ababbe;
+            line-height: 1.4;
+        }
+
+        .modal-price-display-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 0.5rem;
+        }
+
+        .modal-price-display-row span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .modal-price-display-row strong {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.25);
+            text-align: right;
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+
+        .modal-checkout-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-pink));
+            color: #010103;
+            border: none;
+            padding: 0.95rem;
+            border-radius: 8px;
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 20px rgba(0, 240, 255, 0.2);
+        }
+
+        .modal-checkout-btn:hover {
+            box-shadow: 0 8px 25px rgba(0, 240, 255, 0.35);
+            filter: brightness(1.1);
+        }
+
+        /* Testimonials Section */
+        .reviews-section {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            margin-top: 0.4rem;
+            margin-bottom: 3rem;
+            font-size: 0.95rem;
+        }
+
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glow);
+            padding: 2rem;
+            border-radius: 16px;
+            position: relative;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: var(--transition-smooth);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25), inset 0 0 10px rgba(255, 255, 255, 0.01);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(255, 0, 85, 0.25);
+        }
+
+        .rating-stars {
+            color: #ffc107;
+            font-size: 1.05rem;
+            margin-bottom: 0.85rem;
+            display: flex;
+            gap: 0.15rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #d1d1e0;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-top: 1px dashed rgba(255, 255, 255, 0.05);
+            padding-top: 1rem;
+        }
+
+        .reviewer-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 850;
+            font-size: 1.05rem;
+            color: #010103;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .reviewer-details h4 {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.1rem;
+        }
+
+        .reviewer-details span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        /* FAQ Section Layout Redesign */
+        .faq-section {
+            max-width: 1000px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+
+        .faq-accordion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-top: 2.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .faq-accordion {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .faq-item {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glow);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            height: fit-content;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(0, 240, 255, 0.25);
+            box-shadow: 0 5px 15px rgba(0, 240, 255, 0.05);
+        }
+
+        .faq-item.active {
+            border-color: var(--accent-pink);
+            box-shadow: 0 5px 15px rgba(255, 0, 127, 0.05);
+        }
+
+        .faq-question {
+            padding: 1.25rem 1.5rem;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            gap: 1rem;
+        }
+
+        .faq-icon {
+            font-size: 1.15rem;
+            color: var(--accent-cyan);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+            color: var(--accent-pink);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .faq-answer-inner {
+            padding: 1.25rem 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 250px;
+        }
+
+        /* Floating Audio Visualizer Controller */
+        .audio-player-capsule {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            background: rgba(2, 2, 4, 0.7);
+            border: 1px solid var(--border-glow);
+            padding: 0.65rem 1.15rem;
+            border-radius: 50px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 99;
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            transition: var(--transition-bounce);
+            user-select: none;
+        }
+
+        .audio-player-capsule:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 240, 255, 0.25);
+        }
+
+        .eq-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            width: 20px;
+            height: 16px;
+        }
+
+        .eq-bar {
+            width: 3px;
+            height: 100%;
+            background: var(--accent-cyan);
+            border-radius: 20px;
+            transform-origin: bottom;
+            transform: scaleY(0.25);
+            transition: transform 0.2s ease;
+        }
+
+        .audio-playing .eq-bar-1 { animation: eq-bounce 0.8s ease infinite alternate; }
+        .audio-playing .eq-bar-2 { animation: eq-bounce 0.5s ease infinite alternate-reverse; animation-delay: 0.1s; }
+        .audio-playing .eq-bar-3 { animation: eq-bounce 0.7s ease infinite alternate; animation-delay: 0.25s; }
+        .audio-playing .eq-bar-4 { animation: eq-bounce 0.6s ease infinite alternate-reverse; animation-delay: 0.05s; }
+
+        @keyframes eq-bounce {
+            0% { transform: scaleY(0.2); }
+            100% { transform: scaleY(1); }
+        }
+
+        .audio-label {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.7rem;
+            letter-spacing: 1.2px;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .audio-label span {
+            font-size: 0.55rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .volume-panel {
+            width: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .audio-player-capsule:hover .volume-panel {
+            width: 80px;
+            margin-left: 0.35rem;
+        }
+
+        .volume-slider {
+            width: 70px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+            -webkit-appearance: none;
+            border-radius: 5px;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            cursor: pointer;
+            box-shadow: 0 0 5px var(--accent-cyan);
+        }
+
+        /* Footer & Contact Section */
+        footer {
+            background: var(--bg-darker);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 5rem 2rem 3rem;
+            position: relative;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 950;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #fff, var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 0.85rem;
+        }
+
+        .social-link {
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .social-link:hover {
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px var(--accent-cyan-glow);
+            transform: translateY(-2px);
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition-smooth);
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-cyan);
+            padding-left: 5px;
+        }
+
+        .footer-contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            color: var(--accent-cyan);
+            font-size: 1.15rem;
+            margin-top: 0.15rem;
+            text-shadow: 0 0 5px var(--accent-cyan-glow);
+        }
+
+        .contact-details h5 {
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-details p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            word-break: break-all;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .footer-legal-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-legal-links a {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-legal-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 99;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-float svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+
+        /* Status Marquee Ticker Bar */
+        .ticker-wrap {
+            overflow: hidden;
+            background: #020000;
+            border-bottom: 1px solid rgba(255, 0, 60, 0.25);
+            padding: 8px 0;
+            display: flex;
+            position: relative;
+            z-index: 101;
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: scroll-ticker 40s linear infinite;
+        }
+        .ticker-text {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+        .ticker-item {
+            margin: 0 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        @keyframes scroll-ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Downloads Section CSS */
+        .downloads-section {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+        .downloads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+        .dl-filter-buttons::-webkit-scrollbar {
+            display: none;
+        }
+        .dl-filter-tab {
+            background: rgba(18, 4, 4, 0.65);
+            border: 1px solid rgba(255, 0, 60, 0.15);
+            padding: 0.65rem 1.45rem;
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(8px);
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .dl-filter-tab:hover {
+            color: var(--text-main);
+            border-color: rgba(255, 0, 60, 0.45);
+            box-shadow: 0 4px 15px rgba(255, 0, 60, 0.1);
+        }
+        .dl-filter-tab.active {
+            background: linear-gradient(135deg, #ff003c, #ff3b30);
+            color: #fff;
+            border-color: #ff003c;
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.45);
+        }
+
+        /* Cyberpunk Download Card Styling */
+        .download-card {
+            background: linear-gradient(180deg, rgba(16, 4, 4, 0.85) 0%, rgba(8, 2, 2, 0.95) 100%);
+            border: 1px solid rgba(255, 0, 60, 0.18);
+            border-left: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.85rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .download-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 30%;
+            height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.08), transparent);
+            transform: rotate(30deg);
+            pointer-events: none;
+            opacity: 0;
+            z-index: 5;
+        }
+        .download-card:hover::after {
+            left: 150%;
+            opacity: 1;
+            transition: left 0.7s ease-in-out;
+        }
+        .download-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: var(--primary);
+            box-shadow: 0 15px 35px -5px rgba(255, 0, 60, 0.35);
+        }
+        .dl-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.25rem;
+        }
+        .dl-platform-icon {
+            font-size: 1.75rem;
+            text-shadow: 0 0 8px var(--primary-glow);
+        }
+        .dl-status-badge {
+            font-family: var(--font-display);
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .dl-status-badge.undetected {
+            background: rgba(0, 255, 102, 0.08);
+            color: var(--accent-green);
+            border-color: var(--accent-green-glow);
+        }
+        .dl-status-badge.active {
+            background: rgba(0, 240, 255, 0.08);
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan-glow);
+        }
+        .dl-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+        .dl-meta-row {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            font-weight: 600;
+            border-bottom: 1px dashed rgba(255, 0, 60, 0.1);
+            padding-bottom: 0.75rem;
+        }
+        .dl-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .dl-meta-item::before {
+            content: '•';
+            color: var(--primary);
+        }
+        .dl-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 1.75rem;
+            flex-grow: 1;
+        }
+        .dl-reqs {
+            font-size: 0.75rem;
+            color: #ababbe;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            background: rgba(0,0,0,0.25);
+            padding: 0.65rem 0.85rem;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .dl-req-item {
+            display: flex;
+            justify-content: space-between;
+        }
+        .dl-req-label {
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.65rem;
+        }
+        .dl-req-val {
+            color: #fff;
+            font-weight: 600;
+        }
+        .dl-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--accent-pink));
+            color: #fff;
+            border: none;
+            padding: 0.85rem;
+            border-radius: 8px;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(255, 0, 60, 0.2);
+        }
+        .dl-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 0, 60, 0.4);
+            filter: brightness(1.1);
+        }
+        @media (max-width: 768px) {
+            .downloads-section {
+                padding: 0 1rem;
+                margin: 4rem auto;
+            }
+            .downloads-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        /* Particles canvas element style */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Responsive Layout Overrides */
+        @media (max-width: 1100px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .modal-content-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal-info {
+                border-left: none;
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+                padding: 1.5rem;
+            }
+            .modal-details-pane {
+                padding: 1.5rem;
+            }
+            .modal-media {
+                min-height: 250px;
+            }
+            .modal-media img {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero {
+                padding: 6rem 1rem 4rem;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .hero p {
+                font-size: 1.05rem;
+                margin-bottom: 2rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .filter-section {
+                margin: 3rem auto 1.5rem;
+                padding: 0 1rem;
+            }
+            .filter-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.25rem;
+            }
+            .search-container {
+                max-width: 100%;
+            }
+            .products-section {
+                padding: 0 1rem;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+            .reviews-section {
+                margin: 4rem auto;
+                padding: 0 1rem;
+            }
+            .reviews-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .faq-section {
+                margin: 4rem auto;
+                padding: 0 1rem;
+            }
+            .faq-accordion {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .modal-container {
+                width: 95%;
+                max-height: 95vh;
+                border-radius: 12px;
+            }
+            .modal-details-pane {
+                padding: 1.25rem;
+            }
+            .modal-info {
+                padding: 1.25rem;
+            }
+            .plans-segment-grid {
+                max-height: 130px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 0 1rem;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            .whatsapp-float {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 50px;
+                height: 50px;
+            }
+            .whatsapp-float svg {
+                width: 25px;
+                height: 25px;
+            }
+            .audio-player-capsule {
+                bottom: 1.5rem;
+                left: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .audio-player-capsule {
+                left: 1rem;
+                bottom: 1rem;
+                padding: 0.5rem 0.85rem;
+                max-width: 62%;
+            }
+            .audio-label {
+                font-size: 0.6rem;
+                letter-spacing: 0.5px;
+            }
+            .whatsapp-float {
+                right: 1rem;
+                bottom: 1rem;
+                width: 48px;
+                height: 48px;
+            }
+            .whatsapp-float svg {
+                width: 22px;
+                height: 22px;
+            }
+            .modal-container {
+                width: 98%;
+                max-height: 98vh;
+            }
+            .modal-title {
+                font-size: 1.4rem;
+            }
+            .modal-price-display-row strong {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Global Focus Resets to prevent browser outlines */
+        button:focus, a:focus, input:focus, select:focus, textarea:focus, .filter-tab:focus, .dl-btn:focus, .card-buy-btn:focus, .card-demo-btn:focus, .community-btn:focus, .btn-primary:focus, .btn-secondary:focus, .dl-filter-tab:focus {
+            outline: none !important;
+        }
+
+        /* Interactive Click feedback animations for buttons and elements */
+        button, .card-buy-btn, .card-demo-btn, .community-btn, .btn-primary, .btn-secondary, .social-link, .payment-segment-btn, .plan-segment-card, .filter-tab, .dl-btn, .dl-filter-tab {
+            transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        button:active, .card-buy-btn:active, .card-demo-btn:active, .community-btn:active, .btn-primary:active, .btn-secondary:active, .social-link:active, .payment-segment-btn:active, .plan-segment-card:active, .dl-btn:active, .dl-filter-tab:active, .filter-tab:active {
+            transform: scale(0.97) !important;
+        }
+
+        /* Source Code Theft Protections */
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        input, textarea, .pay-target-val, .copy-badge-btn, .toast-notification {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+
+        /* Stock Warning Pulse */
+        @keyframes stock-pulse {
+            0% { opacity: 0.8; box-shadow: 0 0 5px rgba(255, 94, 0, 0.4); }
+            100% { opacity: 1; box-shadow: 0 0 15px rgba(255, 94, 0, 0.9); }
+        }
+        .pulse-stock {
+            animation: stock-pulse 0.8s infinite alternate ease-in-out;
+        }
+
+        /* Infinite Horizontal Marquee Scroll for Reviews */
+        .reviews-slider-wrap {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            padding: 1.5rem 0;
+            margin-top: 1.5rem;
+        }
+
+        /* Gradient fade masks on left and right for high-end feel */
+        .reviews-slider-wrap::before,
+        .reviews-slider-wrap::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 120px;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .reviews-slider-wrap::before {
+            left: 0;
+            background: linear-gradient(to right, var(--bg-color) 0%, transparent 100%);
+        }
+        .reviews-slider-wrap::after {
+            right: 0;
+            background: linear-gradient(to left, var(--bg-color) 0%, transparent 100%);
+        }
+
+        .reviews-slider-track {
+            display: flex;
+            gap: 2rem;
+            width: max-content;
+            animation: marquee-reviews 35s linear infinite;
+        }
+
+        /* Pause scroll animation on hover so user can read review */
+        .reviews-slider-wrap:hover .reviews-slider-track {
+            animation-play-state: paused;
+        }
+
+        .reviews-slider-track .review-card {
+            width: 380px; /* Fixed width for layout consistency */
+            flex-shrink: 0;
+        }
+
+        @keyframes marquee-reviews {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Focus Loss Security Shield */
+        .security-blur-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(4, 1, 1, 0.96);
+            z-index: 10000; /* Always on top */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .security-blur-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .security-msg {
+            text-align: center;
+            max-width: 480px;
+            padding: 3rem 2rem;
+            border: 1px solid rgba(255, 0, 60, 0.25);
+            background: rgba(10, 2, 2, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(255, 0, 60, 0.35), inset 0 0 20px rgba(255, 0, 60, 0.05);
+            position: relative;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .security-blur-overlay.active .security-msg {
+            transform: scale(1);
+        }
+
+        .security-icon {
+            font-size: 3.2rem;
+            margin-bottom: 1.25rem;
+            text-shadow: 0 0 20px var(--primary);
+            animation: secure-glow 2s infinite alternate ease-in-out;
+        }
+
+        .security-msg h2 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 950;
+            color: #fff;
+            margin-bottom: 1rem;
+            letter-spacing: 1.2px;
+            background: linear-gradient(135deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+        }
+
+        .security-msg p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        @keyframes secure-glow {
+            0% { transform: scale(1); text-shadow: 0 0 10px rgba(255, 0, 60, 0.5); }
+            100% { transform: scale(1.1); text-shadow: 0 0 25px rgba(255, 0, 60, 0.9); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Focus Loss Blur Overlay -->
+    <div class="security-blur-overlay" id="securityOverlay">
+        <div class="security-msg">
+            <div class="security-icon">🔒</div>
+            <h2>SECURITY SHIELD ACTIVE</h2>
+            <p>Website content obfuscated for proprietary license protection.</p>
+        </div>
+    </div>
+
+    <!-- Infinite Neon Status Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker-track">
+            <div class="ticker-text">
+                <span class="ticker-item"><span style="color:var(--accent-green);">●</span> SYSTEM STATUS: ONLINE</span>
+                <span class="ticker-item"><span style="color:var(--primary);">●</span> BR MODS PC: UNDETECTED (S31 ACTIVE)</span>
+                <span class="ticker-item"><span style="color:var(--accent-green);">●</span> IOS sideloading: CERTIFICATES ACTIVE</span>
+                <span class="ticker-item"><span style="color:var(--accent-cyan);">●</span> LIVE ping: 18ms (DHAKA NODES OPERATIONAL)</span>
+                <span class="ticker-item"><span style="color:var(--accent-green);">●</span> AUTOPLAY SOUND: CLICK SCREEN TO SYNC</span>
+                <span class="ticker-item"><span style="color:var(--primary);">●</span> STOCK STATUS: ALL SCRIPTS IN STOCK</span>
+            </div>
+            <div class="ticker-text">
+                <span class="ticker-item"><span style="color:var(--accent-green);">●</span> SYSTEM STATUS: ONLINE</span>
+                <span class="ticker-item"><span style="color:var(--primary);">●</span> BR MODS PC: UNDETECTED (S31 ACTIVE)</span>
+                <span class="ticker-item"><span style="color:var(--accent-green);">●</span> IOS sideloading: CERTIFICATES ACTIVE</span>
+                <span class="ticker-item"><span style="color:var(--accent-cyan);">●</span> LIVE ping: 18ms (DHAKA NODES OPERATIONAL)</span>
+                <span class="ticker-item"><span style="color:var(--accent-green);">●</span> AUTOPLAY SOUND: CLICK SCREEN TO SYNC</span>
+                <span class="ticker-item"><span style="color:var(--primary);">●</span> STOCK STATUS: ALL SCRIPTS IN STOCK</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive 60fps Particles Background Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Ambient Grid & Glows -->
+    <div class="grid-bg"></div>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Audio Player Controller -->
+    <div class="audio-player-capsule" id="audioCapsule" onclick="toggleAudio(event)" title="Toggle Background Music">
+        <div class="eq-bars">
+            <span class="eq-bar eq-bar-1"></span>
+            <span class="eq-bar eq-bar-2"></span>
+            <span class="eq-bar eq-bar-3"></span>
+            <span class="eq-bar eq-bar-4"></span>
+        </div>
+        <div class="audio-label">
+            BRAZILIAN DANÇA PHONK | 6YNTHMANE & RXDXVIL
+            <span id="audioStatusText">Autoplay Synced</span>
+        </div>
+        <div class="volume-panel">
+            <input type="range" class="volume-slider" min="0" max="1" step="0.05" value="0.3" onclick="event.stopPropagation()" oninput="setVolume(this.value)" title="Volume Slider">
+        </div>
+        <!-- Native Audio Element with Local + CDN Fallback -->
+        <audio id="bgMusic" loop>
+            <source src="brazilian_phonk.mp3" type="audio/mpeg">
+            <source src="https://raw.githubusercontent.com/stvv-org/phonk/main/phonk.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand-logo-container">
+                <img src="legitx_logo.png" alt="LEGITX Logo" class="brand-logo">
+                <span class="brand-name">LEGITX STORE</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="downloads.html">Downloads</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="header-actions">
+                <a href="#contact" class="community-btn">Get In Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">⚡ LEGITX CORPORATION STORE</div>
+        <h1>Next-Level Gaming<br>Solutions For Professionals</h1>
+        <p>Premium undetected bypasses, menu injectors, certificate sideloaders, and gaming proxies. Highly secure, optimized performance, and instant automatic delivery.</p>
+        <div class="hero-ctas">
+            <button class="btn-primary" onclick="scrollToProducts()">
+                Explore Products <span>➔</span>
+            </button>
+            <a href="https://discord.gg/REE5uyyGm" target="_blank" class="btn-secondary" style="text-decoration:none; display:inline-block; line-height:1;">
+                Discord Guild
+            </a>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">99.8%</div>
+                <div class="stat-label">Safety Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="activeUsersVal">15,482</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">5 Mins</div>
+                <div class="stat-label">Avg. Setup Time</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order status tracker removed as requested -->
+
+    <!-- Search & Filter Controls -->
+    <section class="filter-section" id="products">
+        <div class="filter-header">
+            <h2 class="section-title">Explore <span>Our Catalog</span></h2>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search premium tools..." oninput="handleSearch()">
+            </div>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-tab active" data-category="all" onclick="filterCategory('all')">
+                All Products <span class="filter-count" id="count-all">0</span>
+            </button>
+            <button class="filter-tab" data-category="pc" onclick="filterCategory('pc')">
+                💻 PC Mods <span class="filter-count" id="count-pc">0</span>
+            </button>
+            <button class="filter-tab" data-category="android" onclick="filterCategory('android')">
+                📱 Android <span class="filter-count" id="count-android">0</span>
+            </button>
+            <button class="filter-tab" data-category="ios" onclick="filterCategory('ios')">
+                🍎 iOS Devices <span class="filter-count" id="count-ios">0</span>
+            </button>
+            <button class="filter-tab" data-category="services" onclick="filterCategory('services')">
+                ⚙️ Services <span class="filter-count" id="count-services">0</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Products Grid Section -->
+    <section class="products-section">
+        <div class="products-grid" id="productsGrid">
+            <!-- Dynamic products injected here -->
+        </div>
+    </section>
+
+    <!-- Redesigned Reviews Section -->
+    <section class="reviews-section" id="reviews">
+        <h2 class="section-title">What <span>Our Gamers</span> Say</h2>
+        <p class="section-desc">Real reviews from players who elevated their gameplay to the next tier.</p>
+        
+        <div class="reviews-slider-wrap">
+            <div class="reviews-slider-track">
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div>
+                        <div class="rating-stars">★★★★★</div>
+                        <p class="review-text">"BR Mods PC is absolutely insane. Safe to use on my main account for 3 months now. Bypasses the anti-cheat cleanly without any FPS drop."</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">RK</div>
+                        <div class="reviewer-details">
+                            <h4>Rashed Khan</h4>
+                            <span>Verified PC Client</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div>
+                        <div class="rating-stars">★★★★★</div>
+                        <p class="review-text">"Using the iOS Certificate from LEGITX CORP to sign all my mods. Super quick delivery, and the setup was very simple. Revoke warranty is awesome."</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">SN</div>
+                        <div class="reviewer-details">
+                            <h4>Samiul N.</h4>
+                            <span>Verified iOS Client</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div>
+                        <div class="rating-stars">★★★★★</div>
+                        <p class="review-text">"XREG Android literally transformed my aim. Smooth touch sensitivity, and lag is completely gone. Best bang for the BDT!"</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">TL</div>
+                        <div class="reviewer-details">
+                            <h4>Tariqul Islam</h4>
+                            <span>Verified Android Client</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="review-card">
+                    <div>
+                        <div class="rating-stars">★★★★★</div>
+                        <p class="review-text">"Drip Client PC has the best silent aim in the market. Absolute rage machine but somehow completely undetected in CS matches. Highly recommend."</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">AH</div>
+                        <div class="reviewer-details">
+                            <h4>Alamin H.</h4>
+                            <span>Verified PC Client</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 5 -->
+                <div class="review-card">
+                    <div>
+                        <div class="rating-stars">★★★★★</div>
+                        <p class="review-text">"Ordered 10k likes and profile boost. It was completed in exactly 10 minutes. Safe and prompt service. The support admin is very polite."</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">NR</div>
+                        <div class="reviewer-details">
+                            <h4>Naimur Rahman</h4>
+                            <span>Verified Boost Client</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 6 -->
+                <div class="review-card">
+                    <div>
+                        <div class="rating-stars">★★★★★</div>
+                        <p class="review-text">"iOS Proxy Aimbot is legendary! No jailbreak needed, just a mobileconfig file and aim lock works flawlessly. Legit play is easy with this."</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">ZH</div>
+                        <div class="reviewer-details">
+                            <h4>Zahid Hasan</h4>
+                            <span>Verified iOS Client</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duplicate Review 1 -->
+                <div class="review-card">
+                    <div>
+                        <div class="rating-stars">★★★★★</div>
+                        <p class="review-text">"BR Mods PC is absolutely insane. Safe to use on my main account for 3 months now. Bypasses the anti-cheat cleanly without any FPS drop."</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">RK</div>
+                        <div class="reviewer-details">
+                            <h4>Rashed Khan</h4>
+                            <span>Verified PC Client</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Duplicate Review 2 -->
+                <div class="review-card">
+                    <div>
+                        <div class="rating-stars">★★★★★</div>
+                        <p class="review-text">"Using the iOS Certificate from LEGITX CORP to sign all my mods. Super quick delivery, and the setup was very simple. Revoke warranty is awesome."</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">SN</div>
+                        <div class="reviewer-details">
+                            <h4>Samiul N.</h4>
+                            <span>Verified iOS Client</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duplicate Review 3 -->
+                <div class="review-card">
+                    <div>
+                        <div class="rating-stars">★★★★★</div>
+                        <p class="review-text">"XREG Android literally transformed my aim. Smooth touch sensitivity, and lag is completely gone. Best bang for the BDT!"</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">TL</div>
+                        <div class="reviewer-details">
+                            <h4>Tariqul Islam</h4>
+                            <span>Verified Android Client</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duplicate Review 4 -->
+                <div class="review-card">
+                    <div>
+                        <div class="rating-stars">★★★★★</div>
+                        <p class="review-text">"Drip Client PC has the best silent aim in the market. Absolute rage machine but somehow completely undetected in CS matches. Highly recommend."</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">AH</div>
+                        <div class="reviewer-details">
+                            <h4>Alamin H.</h4>
+                            <span>Verified PC Client</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duplicate Review 5 -->
+                <div class="review-card">
+                    <div>
+                        <div class="rating-stars">★★★★★</div>
+                        <p class="review-text">"Ordered 10k likes and profile boost. It was completed in exactly 10 minutes. Safe and prompt service. The support admin is very polite."</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">NR</div>
+                        <div class="reviewer-details">
+                            <h4>Naimur Rahman</h4>
+                            <span>Verified Boost Client</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duplicate Review 6 -->
+                <div class="review-card">
+                    <div>
+                        <div class="rating-stars">★★★★★</div>
+                        <p class="review-text">"iOS Proxy Aimbot is legendary! No jailbreak needed, just a mobileconfig file and aim lock works flawlessly. Legit play is easy with this."</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">ZH</div>
+                        <div class="reviewer-details">
+                            <h4>Zahid Hasan</h4>
+                            <span>Verified iOS Client</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Redesigned FAQ Section Accordion -->
+    <section class="faq-section" id="faq">
+        <h2 class="section-title" style="text-align: center; justify-content: center;">Frequently <span>Asked Questions</span></h2>
+        
+        <div class="faq-accordion">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Are these tools safe to use on main accounts?
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        All our products marked with "Undetected" are constantly updated to match game security patches. However, we always recommend playing with natural-looking settings (closet play) to ensure the highest safety rate.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    How long does it take to get my key/file after purchase?
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Delivery is mostly instant! Once payment is confirmed on WhatsApp or Discord, our support team will generate and send your loader setup instructions and custom license keys within 5-10 minutes.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    What payment methods do you support?
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        For local gamers in Bangladesh, we support bKash (Personal/Agent), Nagad, and Rocket. For global players, we accept Binance Pay, USDT, and Litecoin.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    What happens if my iOS Certificate gets revoked?
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Our iOS certificates come with an active replacement warranty. In the rare case of an Apple developer account revoke, we will register a fresh certificate for you free of charge.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contact -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>LEGITX STORE</h3>
+                <p>Providing the most premium, secure, and advanced gaming tools and scripts for enthusiasts worldwide since 2023.</p>
+                <div class="footer-socials">
+                    <a href="https://discord.gg/REE5uyyGm" class="social-link" target="_blank" title="Discord Channel">💬</a>
+                    <a href="https://wa.me/8801323848004" class="social-link" target="_blank" title="WhatsApp Contact">📞</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="#products" onclick="filterCategory('pc')">PC Modifications</a></li>
+                    <li><a href="#products" onclick="filterCategory('android')">Android Injectors</a></li>
+                    <li><a href="#products" onclick="filterCategory('ios')">iOS Sideloading</a></li>
+                    <li><a href="#products" onclick="filterCategory('services')">Custom Services</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Support Links</h4>
+                <ul class="footer-links">
+                    <li><a href="downloads.html">Downloads Center</a></li>
+                    <li><a href="#faq">FAQ Helpdesk</a></li>
+                    <li><a href="#reviews">User Feedback</a></li>
+                    <li><a href="https://discord.gg/REE5uyyGm" target="_blank">Discord Guild</a></li>
+                    <li><a href="https://wa.me/8801323848004" target="_blank">WhatsApp Admin</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <div class="footer-contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div class="contact-details">
+                            <h5>Store Location</h5>
+                            <p>Dhaka, Bangladesh (Online 24/7)</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <div class="contact-details">
+                            <h5>Business Email</h5>
+                            <p>arnobpsh4x@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">💬</span>
+                        <div class="contact-details">
+                            <h5>Live Guild Support</h5>
+                            <p>Discord: https://discord.gg/REE5uyyGm</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="copyright">
+                © 2026 LEGITX Corporation Store. All rights reserved. Developer license files, logos, and product setups remain proprietary.<br>
+                <span style="font-family: var(--font-display); font-size: 0.75rem; color: var(--primary); text-shadow: 0 0 8px var(--primary-glow); font-weight: 800; letter-spacing: 1px; display: inline-block; margin-top: 0.5rem; text-transform: uppercase;">DEVELOPED BY ARNOB VAI YT</span>
+            </div>
+            <div class="footer-legal-links">
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Purchase & Details Modal -->
+    <div class="modal-overlay" id="productModal" onclick="closeModalOnOuterClick(event)">
+        <div class="modal-container">
+            <button class="close-modal" onclick="closeModal()">✕</button>
+            <div class="modal-content-grid">
+                <!-- Left Pane: Media & Feature list -->
+                <div class="modal-media">
+                    <div class="modal-img-wrapper" style="position: relative; overflow: hidden; height: 250px;">
+                        <img id="mImg" src="BR MODS PC.png" alt="Product Preview" style="width: 100%; height: 100%; object-fit: cover;" draggable="false">
+                        <!-- Image theft protection guard overlay -->
+                        <div class="img-guard" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; background: rgba(0,0,0,0); pointer-events: all;"></div>
+                    </div>
+                    <div class="modal-details-pane">
+                        <span class="modal-cat-badge" id="mCat">PC Mods</span>
+                        <h2 class="modal-title" id="mTitle">BR Mods PC</h2>
+                        <div class="modal-status-indicator" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.25rem;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <span class="status-dot" id="mStatusDot"></span>
+                                <span class="modal-status-text" id="mStatus">Undetected</span>
+                            </div>
+                            <span class="p-badge" id="mStock" style="font-size: 0.72rem; padding: 0.25rem 0.65rem; border-radius: 6px;">Stock</span>
+                        </div>
+                        
+                        <h4 class="specs-list-title">Features & Highlights</h4>
+                        <ul class="modal-features" id="mFeatures" style="margin-bottom: 1.5rem;">
+                            <li>Aim Assistance</li>
+                        </ul>
+
+                        <!-- YouTube Demo Button inside modal -->
+                        <a href="#" target="_blank" class="card-demo-btn" id="mDemoBtn" style="width: 100%; border-color: rgba(255, 0, 50, 0.65); box-shadow: 0 0 10px rgba(255, 0, 50, 0.1);">📺 Watch Demo on YouTube</a>
+                    </div>
+                </div>
+                
+                <!-- Right Pane: Direct Checkout Form -->
+                <div class="modal-info">
+                    <div>
+                        <h3 class="checkout-title">⚡ Checkout <span>Order Info</span></h3>
+                        <div class="checkout-form">
+                            <!-- Custom Segmented Plan Selector (No Select Dropdown!) -->
+                            <div class="form-group">
+                                <label>Select License Plan</label>
+                                <div class="plans-segment-grid" id="mPlansSegmentGrid">
+                                    <!-- Populated dynamically via JS -->
+                                </div>
+                            </div>
+                            
+                            <!-- Custom Payment Method Segmented Tabs (No Select Dropdown!) -->
+                            <div class="form-group">
+                                <label>Select Payment Method</label>
+                                <div class="payments-segment-tabs">
+                                    <button class="payment-segment-btn active" data-method="bkash" onclick="selectPaymentMethod('bkash')">bKash</button>
+                                    <button class="payment-segment-btn" data-method="nagad" onclick="selectPaymentMethod('nagad')">Nagad</button>
+                                    <button class="payment-segment-btn" data-method="binance" onclick="selectPaymentMethod('binance')">Binance Pay</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Dynamic Payment Detail Box -->
+                            <div class="payment-info-box" id="mPayInfoBox">
+                                <div class="pay-details-header">
+                                    <span id="mPayLabel">Send Money To</span>
+                                    <button class="copy-badge-btn" onclick="copyPaymentTarget()">Copy</button>
+                                </div>
+                                <div class="pay-target-row">
+                                    <span class="pay-target-val" id="mPayTarget">01323848004</span>
+                                </div>
+                                <div class="pay-guide-msg" id="mPayGuide">
+                                    Please send the exact amount of the selected plan to the number above, then copy the Transaction ID.
+                                </div>
+                            </div>
+                            
+                            <!-- User game ID tag -->
+                            <div class="form-group">
+                                <label for="mUID">Game UID / Discord Username</label>
+                                <input type="text" id="mUID" placeholder="e.g. User#1234 or UID: 284920" required autocomplete="off">
+                            </div>
+                            
+                            <!-- Transaction ID -->
+                            <div class="form-group">
+                                <label for="mTxID">Transaction ID (TxID) / Sender Number</label>
+                                <input type="text" id="mTxID" placeholder="e.g. TRX8294901B or Number" required autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="modal-price-display-row">
+                            <span>Total Price:</span>
+                            <strong id="mPriceVal">-</strong>
+                        </div>
+                        <button class="modal-checkout-btn" onclick="submitOrder()">Confirm & Order on WhatsApp ➔</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Action Link -->
+    <a href="https://wa.me/8801323848004?text=Hello%20LEGITX%20Corporation,%20I'm%20interested%20in%20your%20gaming%20services!" class="whatsapp-float" target="_blank" title="Contact WhatsApp Admin">
+        <svg viewBox="0 0 32 32">
+            <path d="M16 2a14 14 0 0 0-12.1 21L2.1 29.9l7.2-1.9A14 14 0 1 0 16 2zm0 25.5a11.5 11.5 0 0 1-5.9-1.6l-.4-.2-4.4 1.2 1.2-4.3-.3-.4A11.5 11.5 0 1 1 16 27.5zm6.5-8.9c-.3-.2-2-1-2.3-1.1s-.5-.2-.7.1-1 1.2-1.2 1.4-.4.3-.7.1a9.3 9.3 0 0 1-2.9-1.8 10.3 10.3 0 0 1-2-2.5c-.2-.3 0-.5.2-.7s.4-.4.5-.6.1-.3.2-.5 0-.5-.1-.7-.7-1.6-.9-2.1c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4c.2.2 2.6 4 6.2 5.5s4.9 1.5 5.7 1.4 2.3-1 2.6-1.9.3-1.8.2-1.9-.3-.2-.7-.4z"/>
+        </svg>
+    </a>
+
+    <!-- Core Storefront Controller Script -->
+    <script>
+        // 60FPS Interactive Particles Animation using HTML Canvas
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 140 };
+
+        window.addEventListener('resize', resizeCanvas);
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.7;
+                this.vy = (Math.random() - 0.5) * 0.7;
+                this.radius = Math.random() * 2 + 1;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+                if (mouse.x !== null && mouse.y !== null) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let dist = Math.hypot(dx, dy);
+                    if (dist < mouse.radius) {
+                        this.x += (dx / dist) * 0.2;
+                        this.y += (dy / dist) * 0.2;
+                    }
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 0, 85, 0.55)';
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const numParticles = Math.min(70, (canvas.width * canvas.height) / 18000);
+            for (let i = 0; i < numParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                
+                for (let j = i + 1; j < particles.length; j++) {
+                    let dx = particles[i].x - particles[j].x;
+                    let dy = particles[i].y - particles[j].y;
+                    let dist = Math.hypot(dx, dy);
+                    
+                    if (dist < 100) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(255, 0, 85, ${0.15 * (1 - dist / 100)})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        const products = [
+            {
+                id: "br-mods-pc",
+                name: "BR MODS PC",
+                img: "BR MODS PC.png",
+                category: "pc",
+                status: "Undetected",
+                stock: 3,
+                desc: "High-precision PC modification tool built for optimal emulator and gaming integration.",
+                cardDisplayPrice: "150 BDT | 130 INR | 1.5 USD",
+                features: [
+                    "Aim Assistance",
+                    "Silent Mode",
+                    "Enhanced Accuracy",
+                    "Aim Visibility",
+                    "Speed Options",
+                    "Ghost Mode",
+                    "ESP Line Location"
+                ],
+                plans: [
+                    { label: "1 Day", price: "150 BDT | 130 INR | 1.5 USD" },
+                    { label: "10 Days", price: "600 BDT | 500 INR | 6 USD" },
+                    { label: "30 Days", price: "1200 BDT | 1000 INR | 12 USD" }
+                ]
+            },
+            {
+                id: "drip-client-pc",
+                name: "DRIP CLIENT PC",
+                img: "DRIP CLIENT PC.png",
+                category: "pc",
+                status: "Undetected",
+                stock: 12,
+                desc: "Premium Rage Package. Advanced injection system with magnetic locks.",
+                cardDisplayPrice: "200 BDT | 180 INR | 2 USD",
+                features: [
+                    "Silent Kill / Silent Aim",
+                    "Magnetic Aim",
+                    "Tatu / AntiTatu",
+                    "Ghost Hack",
+                    "ESP Name / Line / Box",
+                    "Speed Hack"
+                ],
+                plans: [
+                    { label: "1 Day", price: "200 BDT | 180 INR | 2 USD" },
+                    { label: "7 Days", price: "600 BDT | 500 INR | 5 USD" },
+                    { label: "15 Days", price: "900 BDT | 800 INR | 8 USD" },
+                    { label: "30 Days", price: "1300 BDT | 1200 INR | 15 USD" }
+                ]
+            },
+            {
+                id: "ff-premium-panel",
+                name: "FREE FIRE PREMIUM PANEL",
+                img: "FREE FIRE PREMIUM PANEL.png",
+                category: "pc",
+                status: "Undetected",
+                stock: 5,
+                desc: "Full custom premium control panel optimized for MSI and Bluestacks emulators.",
+                cardDisplayPrice: "300 BDT | 250 INR | 3 USD",
+                features: [
+                    "AIMBOT HEAD & AIMBOT AI ON/OFF",
+                    "SNIPER SCOPE & SNIPER MACRO monitor",
+                    "AWM / M82B / M24 Switch & Sniper Aim",
+                    "Location Menu: CHAMS RED/BLUE, ESP Line/Box",
+                    "ESP Fill Box, ESP Skeleton, Stream Mode, ESP Info",
+                    "MSI Emulator (32-bit / 64-bit)",
+                    "Bluestacks Emulator (32-bit / 64-bit)",
+                    "Mobile Control (Start Server, Active on Startup)"
+                ],
+                plans: [
+                    { label: "7 Days", price: "300 BDT | 250 INR | 3 USD" },
+                    { label: "15 Days", price: "500 BDT | 420 INR | 5 USD" },
+                    { label: "30 Days", price: "1000 BDT | 850 INR | 10 USD" },
+                    { label: "1 Year", price: "2000 BDT | 1700 INR | 20 USD" },
+                    { label: "Lifetime", price: "4000 BDT | 3400 INR | 40 USD" }
+                ]
+            },
+            {
+                id: "ff-premium-panel-v2",
+                name: "FREE FIRE PREMIUM PANEL V2",
+                img: "FREE FIRE PREMIUM PANEL V2.png",
+                category: "pc",
+                status: "Undetected",
+                stock: 8,
+                desc: "Ultimate Tool for Competitive Players. Advanced features, micro macros, and memory configurations.",
+                cardDisplayPrice: "800 BDT | 700 INR | 8 USD",
+                features: [
+                    "AI Aimbot Head / Drag / Neck",
+                    "Sniper Macro, Sniper Scope, Sniper Ultra Switch",
+                    "Camera Hack & Fast Landing & Speed Boost",
+                    "Female Character Fix & Voice / Mobile Control",
+                    "4 Memory Modes: Fast, Smooth, No Lag, Ultra Fast",
+                    "Location: CHAMS RED/BLUE, ESP Line/Box/Skeleton",
+                    "ESP Fill Box, Stream Mode, ESP Info Panel"
+                ],
+                plans: [
+                    { label: "1 Month Access", price: "800 BDT | 700 INR | 8 USD" },
+                    { label: "1 Year Access", price: "1500 BDT | 1300 INR | 15 USD" },
+                    { label: "Permanent Access", price: "3000 BDT | 2600 INR | 30 USD" }
+                ]
+            },
+            {
+                id: "br-mods-root",
+                name: "BR MODS ROOT",
+                img: "BR MODS ROOT.png",
+                category: "android",
+                status: "Undetected",
+                stock: 2,
+                desc: "BR Mods Android Root Version. Hooks natively into rooted gaming packages.",
+                cardDisplayPrice: "350 BDT | 300 INR | 3.5 USD",
+                features: [
+                    "All Android Version Working 10 - 16",
+                    "Aimbot & Aim Silent",
+                    "Ghost Hack",
+                    "Aim Magnet",
+                    "ESP Locations"
+                ],
+                plans: [
+                    { label: "7 Days", price: "350 BDT | 300 INR | 3.5 USD" },
+                    { label: "15 Days", price: "600 BDT | 500 INR | 6 USD" },
+                    { label: "30 Days", price: "800 BDT | 700 INR | 8 USD" }
+                ]
+            },
+            {
+                id: "drip-apkmod-android",
+                name: "DRIP APKMOD ANDROID",
+                img: "DRIP APKMOD ANDROID.png",
+                category: "android",
+                status: "Undetected",
+                stock: 15,
+                desc: "Direct APK mod package. Supports full CS / BR Rank games without virtual space launchers.",
+                cardDisplayPrice: "400 BDT | 350 INR | 4 USD",
+                features: [
+                    "Aim Kill & Silent Kill & Silent Aim",
+                    "Aim Magnet & Speed Timer",
+                    "Unlock 120 FPS",
+                    "Aim Visible Check",
+                    "ESP Line Location Tracker",
+                    "CS / BR Ranks — Working"
+                ],
+                plans: [
+                    { label: "7 Days", price: "400 BDT | 350 INR | 4 USD" },
+                    { label: "15 Days", price: "800 BDT | 700 INR | 8 USD" },
+                    { label: "30 Days", price: "1000 BDT | 900 INR | 10 USD" }
+                ]
+            },
+            {
+                id: "hg-cheat-android",
+                name: "HG CHEAT ANDROID",
+                img: "HG CHEAT ANDROID.png",
+                category: "android",
+                status: "Undetected",
+                stock: 4,
+                desc: "HG CHEAT APKMOD + ROOT. The #1 mobile panel designed specifically for CS and BR rank pushes.",
+                cardDisplayPrice: "200 BDT | 180 INR | 2 USD",
+                features: [
+                    "Aimbot & Aim Silent & Ghost Hack",
+                    "Aim Magnet & ESP Functions",
+                    "24 Hours of Tournament-grade Optimization",
+                    "Ultimate stability and performance for competitive play",
+                    "Advanced optimization engineered for consistent progression"
+                ],
+                plans: [
+                    { label: "1 Day", price: "200 BDT | 180 INR | 2 USD" },
+                    { label: "10 Days", price: "500 BDT | 420 INR | 5 USD" },
+                    { label: "30 Days", price: "1200 BDT | 1000 INR | 12 USD" }
+                ]
+            },
+            {
+                id: "pato-team-apkmod",
+                name: "PATO TEAM APKMOD",
+                img: "PATO TEAM APKMOD.png",
+                category: "android",
+                status: "Undetected",
+                stock: 7,
+                desc: "PATO TEAM - APK MOD MENU. Direct phone implementation - No Virtual needed.",
+                cardDisplayPrice: "150 BDT | 130 INR | 1.5 USD",
+                features: [
+                    "Aim Kill & Silent Kill & Headshot",
+                    "Aim Visible Check & Speed Timer",
+                    "Ghost Mode Overlay",
+                    "ESP Line Location HUD",
+                    "CS / BR Ranks — Working"
+                ],
+                plans: [
+                    { label: "1 Day", price: "150 BDT | 130 INR | 1.5 USD" },
+                    { label: "3 Days", price: "350 BDT | 300 INR | 3.5 USD" },
+                    { label: "15 Days", price: "800 BDT | 700 INR | 8 USD" },
+                    { label: "30 Days", price: "1300 BDT | 1100 INR | 13 USD" }
+                ]
+            },
+            {
+                id: "ff-ipa-iphone",
+                name: "FREE FIRE IPA IPHONE",
+                img: "FREE FIRE IPS IPHONE.png",
+                category: "ios",
+                status: "Undetected",
+                stock: 1,
+                desc: "BEAST MODS - IPA iPHONE. Secure, optimized performance for iOS environments.",
+                cardDisplayPrice: "500 BDT | 420 INR | 5 USD",
+                features: [
+                    "Silent / Vectored Aimbot",
+                    "Smooth ESP Rendering",
+                    "Field of View (FOV) Customization",
+                    "Stream Hide / Stream Proof Protection",
+                    "Advanced Anticheat Bypass",
+                    "Save / Load Settings Configs",
+                    "Compatible with iPhone & iPad"
+                ],
+                plans: [
+                    { label: "1 Day", price: "500 BDT | 420 INR | 5 USD" },
+                    { label: "7 Days", price: "1500 BDT | 1300 INR | 15 USD" },
+                    { label: "30 Days", price: "3000 BDT | 2600 INR | 30 USD" }
+                ]
+            },
+            {
+                id: "xreg-android",
+                name: "XREG ANDROID",
+                img: "XREG ANDROID.png",
+                category: "android",
+                status: "Active",
+                stock: 20,
+                desc: "Registry optimizer app config for high sensitivity tracking. Bypasses active checks easily.",
+                cardDisplayPrice: "500 BDT | 450 INR | 5 USD",
+                features: [
+                    "All Android Version Working 10 - 16",
+                    "Legit Aimbot Hooks",
+                    "Tournament Check Bypass",
+                    "Streamer Mode Support",
+                    "ESP Locations Map"
+                ],
+                plans: [
+                    { label: "7 Days", price: "500 BDT | 450 INR | 5 USD" },
+                    { label: "15 Days", price: "800 BDT | 700 INR | 8 USD" },
+                    { label: "30 Days", price: "1200 BDT | 1100 INR | 12 USD" }
+                ]
+            },
+            {
+                id: "ios-proxy-aimbot",
+                name: "IOS PROXY AIMBOT",
+                img: "IOS PROXY AIMBOT.png",
+                category: "ios",
+                status: "Undetected",
+                stock: 0,
+                desc: "Premium network-layer assist DNS configuration proxy for iOS devices.",
+                cardDisplayPrice: "500 BDT | 420 INR | 5 USD",
+                features: [
+                    "Aimbot Drag Sensitivity",
+                    "Aimbot Body Target Lock",
+                    "Aim Neck Locking Parameter",
+                    "Magic Bullet Network Packets"
+                ],
+                plans: [
+                    { label: "7 Days", price: "500 BDT | 420 INR | 5 USD" },
+                    { label: "15 Days", price: "800 BDT | 700 INR | 8 USD" },
+                    { label: "30 Days", price: "1200 BDT | 1100 INR | 12 USD" }
+                ]
+            },
+            {
+                id: "ios-certificate",
+                name: "IOS CERTIFICATE",
+                img: "IOS CERTIFICATE.jpg",
+                category: "ios",
+                status: "Active",
+                stock: 9,
+                desc: "Premium Apple Developer Certificate for signing applications and IPAs.",
+                cardDisplayPrice: "800 BDT | 700 INR | 8 USD",
+                features: [
+                    "All Certification for 1 Year",
+                    "30 Days Replacement Warranty Included"
+                ],
+                plans: [
+                    { label: "1 Year", price: "800 BDT | 700 INR | 8 USD" }
+                ]
+            },
+            {
+                id: "ff-guild-bot",
+                name: "FREE FIRE GUILD BOT",
+                img: "FREE FIRE GUILD BOT.png",
+                category: "services",
+                status: "Active",
+                stock: 14,
+                desc: "Automated manager server bots for clans, guilds, and competitive scrim systems.",
+                cardDisplayPrice: "150 BDT | 130 INR | 1.5 USD",
+                features: [
+                    "FAST • SAFE • RELIABLE",
+                    "Instant Key Delivery",
+                    "Easy Installation Process",
+                    "24/7 Dedicated Server Helpdesk"
+                ],
+                plans: [
+                    { label: "1 BASIC", price: "150 BDT | 130 INR | 1.5 USD" },
+                    { label: "5 BASIC", price: "550 BDT | 480 INR | 5.5 USD" },
+                    { label: "10 BASIC", price: "1100 BDT | 950 INR | 11 USD" }
+                ]
+            },
+            {
+                id: "ff-likes-service",
+                name: "FREE FIRE LIKES",
+                img: "FREE FIRE LIKES.png",
+                category: "services",
+                status: "Active",
+                stock: 50,
+                desc: "Safe profile and honor level likes boost package. Instant delivery.",
+                cardDisplayPrice: "150 BDT | 130 INR | 1.5 USD",
+                features: [
+                    "No Account Pass Required",
+                    "100% Safe Non-Ban Profile Safe",
+                    "Instant Server Run within 15 Minutes"
+                ],
+                plans: [
+                    { label: "1000 Likes", price: "150 BDT | 130 INR | 1.5 USD" },
+                    { label: "5000 Likes", price: "500 BDT | 420 INR | 5 USD" },
+                    { label: "10000 Likes", price: "900 BDT | 780 INR | 9 USD" },
+                    { label: "20000 Likes", price: "1700 BDT | 1500 INR | 17 USD" }
+                ]
+            },
+            {
+                id: "ff-proxy-service",
+                name: "FREE FIRE PROXY",
+                img: "FREE FIRE PROXY.png",
+                category: "services",
+                status: "Active",
+                stock: 6,
+                desc: "Network tunnel configuration proxies focusing on headshot positioning optimizations.",
+                cardDisplayPrice: "300 BDT | 250 INR | 3 USD",
+                features: [
+                    "No Root Required & Easy Installation",
+                    "Headshot Precision & High Headshot",
+                    "High Headshot + Neck & Skull Headshot",
+                    "Legit Neck Headshot & Fast Weapon Switch",
+                    "Classic Back Jump & Speed Control",
+                    "Jump Height Control"
+                ],
+                plans: [
+                    { label: "1 Day", price: "300 BDT | 250 INR | 3 USD" },
+                    { label: "7 Days", price: "600 BDT | 500 INR | 6 USD" },
+                    { label: "30 Days", price: "1200 BDT | 1000 INR | 12 USD" }
+                ]
+            },
+            {
+                id: "uid-bypass",
+                name: "UID BYPASS",
+                img: "UID BYPASS.png",
+                category: "services",
+                status: "Undetected",
+                stock: 3,
+                desc: "UID anti-ban system built into emulator setups to avoid device and account match bans.",
+                cardDisplayPrice: "100 BDT | 90 INR | 1 USD",
+                features: [
+                    "UID BYPASS (100% Safe & Secure)",
+                    "Works on ALL SERVERS (Tested/Verified)",
+                    "32-bit Emulator (Working)",
+                    "64-bit Emulator (Working)",
+                    "Unlimited Usage & Unlimited IDs",
+                    "Unlimited ID Resets",
+                    "Per OBB Support"
+                ],
+                plans: [
+                    { label: "1 Day", price: "100 BDT | 90 INR | 1 USD" },
+                    { label: "7 Days", price: "500 BDT | 420 INR | 5 USD" },
+                    { label: "15 Days", price: "800 BDT | 700 INR | 8 USD" },
+                    { label: "30 Days", price: "1200 BDT | 1000 INR | 12 USD" },
+                    { label: "Per OBB", price: "2000 BDT | 1700 INR | 20 USD" }
+                ]
+            }
+        ];
+
+        // Store State Variables
+        let currentFilter = "all";
+        let searchQuery = "";
+        let activeProduct = null;
+        let selectedPlanLabel = "";
+        let selectedPaymentMethod = "bkash";
+        let isAudioInitialized = false;
+        let userClicked = false;
+
+        // Audio Player Integration State
+        let audioPlayer;
+
+        // Colors representing various platforms
+        const platformColors = {
+            pc: { hex: "#00f0ff", glow: "rgba(0, 240, 255, 0.4)" },
+            android: { hex: "#00ff66", glow: "rgba(0, 255, 102, 0.4)" },
+            ios: { hex: "#bf5af2", glow: "rgba(191, 90, 242, 0.4)" },
+            services: { hex: "#ff007f", glow: "rgba(255, 0, 127, 0.4)" }
+        };
+
+        // Initialize Store Catalog on Load
+        window.addEventListener("DOMContentLoaded", () => {
+            renderProducts();
+            updateCategoryCounters();
+            attachUiSounds();
+            
+            // Get audio player element
+            audioPlayer = document.getElementById("bgMusic");
+            if (audioPlayer) {
+                const slider = document.querySelector(".volume-slider");
+                if (slider) {
+                    audioPlayer.volume = parseFloat(slider.value);
+                } else {
+                    audioPlayer.volume = 0.3;
+                }
+            }
+
+            document.body.addEventListener("click", initAudioOnFirstClick);
+
+            // Disable Right-Click context menu
+            document.addEventListener('contextmenu', e => e.preventDefault());
+
+            // Disable key combinations commonly used to inspect source
+            document.addEventListener('keydown', e => {
+                // Key 'M' / 'm' (KeyCode 77) triggers background music toggle
+                if (e.keyCode === 77 && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    const activeEl = document.activeElement;
+                    if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.isContentEditable)) {
+                        return; // Let them type 'm' in inputs!
+                    }
+                    e.preventDefault();
+                    toggleAudioHotkey();
+                }
+                // Disable F12 (Inspect)
+                if (e.keyCode === 123) {
+                    e.preventDefault();
+                    showToast("⚠️ Developer tools are disabled for protection.");
+                    return false;
+                }
+                // Disable Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C (Inspect Console/Elements)
+                if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) {
+                    e.preventDefault();
+                    showToast("⚠️ Developer tools are disabled for protection.");
+                    return false;
+                }
+                // Disable Ctrl+U (View Source)
+                if (e.ctrlKey && e.keyCode === 85) {
+                    e.preventDefault();
+                    showToast("⚠️ View Source is disabled for protection.");
+                    return false;
+                }
+                // Disable Ctrl+S (Save Website)
+                if (e.ctrlKey && e.keyCode === 83) {
+                    e.preventDefault();
+                    showToast("⚠️ Saving source is disabled.");
+                    return false;
+                }
+            });
+
+            // Prevent image dragging to make asset download harder
+            document.querySelectorAll('img').forEach(img => {
+                img.addEventListener('dragstart', e => e.preventDefault());
+            });
+
+            // Window focus/blur protection overlay toggles
+            window.addEventListener('blur', () => {
+                const overlay = document.getElementById('securityOverlay');
+                if (overlay) overlay.classList.add('active');
+            });
+            window.addEventListener('focus', () => {
+                const overlay = document.getElementById('securityOverlay');
+                if (overlay) overlay.classList.remove('active');
+            });
+
+            // Anti-DevTools debug loop
+            setInterval(function() {
+                debugger;
+            }, 200);
+        });
+
+        // Play helper function
+        function playBackgroundMusic() {
+            if (!audioPlayer) return;
+            audioPlayer.play()
+                .then(() => {
+                    isAudioInitialized = true;
+                    const capsule = document.getElementById("audioCapsule");
+                    if (capsule) capsule.classList.add("audio-playing");
+                    const statusText = document.getElementById("audioStatusText");
+                    if (statusText) statusText.textContent = "Now Playing";
+                    showToast("🎵 Phonk Background Audio Synced!");
+                    document.body.removeEventListener("click", initAudioOnFirstClick);
+                })
+                .catch(err => {
+                    console.log("Audio play failed or blocked: ", err);
+                });
+        }
+
+        // Initialize audio on user interaction
+        function initAudioOnFirstClick() {
+            if (isAudioInitialized) return;
+            userClicked = true;
+            playBackgroundMusic();
+        }
+
+        // Toggle background audio manually
+        function toggleAudio(e) {
+            e.stopPropagation();
+            if (!audioPlayer) return;
+            const capsule = document.getElementById("audioCapsule");
+            const statusText = document.getElementById("audioStatusText");
+
+            isAudioInitialized = true;
+
+            if (audioPlayer.paused) {
+                audioPlayer.play()
+                    .then(() => {
+                        capsule.classList.add("audio-playing");
+                        statusText.textContent = "Now Playing";
+                        showToast("🎵 Music Playback Resumed");
+                    })
+                    .catch(err => console.log(err));
+            } else {
+                audioPlayer.close ? audioPlayer.close() : audioPlayer.pause();
+                capsule.classList.remove("audio-playing");
+                statusText.textContent = "Audio Paused";
+                showToast("🔇 Music Playback Paused");
+            }
+        }
+
+        function setVolume(val) {
+            if (!audioPlayer) return;
+            audioPlayer.volume = parseFloat(val);
+        }
+
+        // Custom Toast System
+        function showToast(message) {
+            const container = document.getElementById("toastContainer");
+            const toast = document.createElement("div");
+            toast.className = "toast-notification";
+            toast.innerHTML = `<span class="toast-icon">⚡</span> <span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => { toast.classList.add("active"); }, 50);
+            
+            setTimeout(() => {
+                toast.classList.remove("active");
+                setTimeout(() => { toast.remove(); }, 400);
+            }, 3000);
+        }
+
+        // Smooth scroll helper
+        function scrollToProducts() {
+            document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+        }
+
+        // Render product cards
+        function renderProducts() {
+            const grid = document.getElementById("productsGrid");
+            grid.innerHTML = "";
+
+            const filtered = products.filter(p => {
+                const matchesCategory = currentFilter === "all" || p.category === currentFilter;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                      p.desc.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem 0; font-size: 1.1rem;">No premium items matching your filter or search query were found.</p>`;
+                return;
+            }
+
+            filtered.forEach(p => {
+                const colTheme = platformColors[p.category] || platformColors.pc;
+                
+                const card = document.createElement("div");
+                card.className = "product-card";
+                card.style.setProperty('--platform-color', colTheme.hex);
+                card.style.setProperty('--platform-glow', colTheme.glow);
+                
+                card.addEventListener("click", (e) => {
+                    if (e.target.closest(".card-demo-btn") || e.target.closest(".card-buy-btn")) return;
+                    
+                    card.classList.add("card-clicking");
+                    setTimeout(() => { card.classList.remove("card-clicking"); }, 120);
+                    
+                    setTimeout(() => { openCheckout(p.id); }, 150);
+                });
+
+                let stockBadge = '';
+                if (p.stock === 0) {
+                    stockBadge = `<span class="p-badge status-out-of-stock" style="background: rgba(255, 0, 60, 0.18); border-color: #ff003c; color: #ff003c; text-shadow: 0 0 8px rgba(255, 0, 60, 0.5); font-weight:900;">RESTOCKING</span>`;
+                } else if (p.stock <= 5) {
+                    stockBadge = `<span class="p-badge status-critical-stock pulse-stock" style="background: rgba(255, 94, 0, 0.18); border-color: #ff5e00; color: #ff5e00; text-shadow: 0 0 8px rgba(255, 94, 0, 0.5); font-weight:900;">ONLY ${p.stock} LEFT 🔥</span>`;
+                } else {
+                    stockBadge = `<span class="p-badge status-in-stock" style="background: rgba(0, 255, 102, 0.12); border-color: var(--accent-green); color: var(--accent-green); text-shadow: 0 0 8px rgba(0, 255, 102, 0.5); font-weight:900;">IN STOCK (${p.stock})</span>`;
+                }
+
+                card.innerHTML = `
+                    <div class="product-card-banner">
+                        <img class="product-img" src="${p.img}" alt="${p.name}" draggable="false">
+                        <!-- Image theft protection guard overlay -->
+                        <div class="img-guard" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; background: rgba(0,0,0,0); pointer-events: all;"></div>
+                        <div class="product-badge-group" style="display: flex; justify-content: space-between; align-items: flex-start; width: calc(100% - 2rem); z-index: 3;">
+                            <span class="p-badge badge-cat">${p.category.toUpperCase()}</span>
+                            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem;">
+                                <span class="p-badge ${p.status.toLowerCase() === 'undetected' ? 'status-detected' : 'status-active'}">${p.status}</span>
+                                ${stockBadge}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <h3 class="product-title">${p.name}</h3>
+                        <p class="product-desc">${p.desc}</p>
+                        <ul class="product-specs">
+                            ${p.features.slice(0, 3).map(f => `<li>${f}</li>`).join('')}
+                        </ul>
+                        <div class="product-footer-new" style="display: flex; flex-direction: column; gap: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 1rem; margin-top: auto; width: 100%;">
+                            <div class="price-container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                                <span class="price-label" style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Starting Price</span>
+                                <span class="price-value" style="font-family: var(--font-display); font-size: 1.05rem; font-weight: 900; color: var(--primary); text-shadow: 0 0 10px var(--primary-glow); text-align: right;">${p.cardDisplayPrice}</span>
+                            </div>
+                            <div class="card-buttons-row" style="display: grid; grid-template-columns: 1fr 1.65fr; gap: 0.65rem; width: 100%;">
+                                <a href="https://www.youtube.com/results?search_query=LEGITX+Corporation+${encodeURIComponent(p.name)}" target="_blank" class="card-demo-btn" title="Watch Demo Video" style="display: flex; align-items: center; justify-content: center; gap: 0.35rem; height: 40px; border-radius: 8px; font-weight: 800; font-size: 0.72rem; text-transform: uppercase; text-decoration: none; padding: 0 0.5rem;">
+                                    <svg style="width: 15px; height: 15px; fill: currentColor; flex-shrink: 0;" viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.518 3.545 12 3.545 12 3.545s-7.518 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.87.508 9.388.508 9.388.508s7.518 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                    Demo
+                                </a>
+                                <button class="card-buy-btn" onclick="openCheckout('${p.id}')" style="height: 40px; border-radius: 8px; font-weight: 800; font-size: 0.78rem; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 0.35rem; width: 100%;">
+                                    🛒 Buy Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            attachUiSounds();
+        }
+
+        // Update counts in category tabs
+        function updateCategoryCounters() {
+            document.getElementById("count-all").textContent = products.length;
+            document.getElementById("count-pc").textContent = products.filter(p => p.category === 'pc').length;
+            document.getElementById("count-android").textContent = products.filter(p => p.category === 'android').length;
+            document.getElementById("count-ios").textContent = products.filter(p => p.category === 'ios').length;
+            document.getElementById("count-services").textContent = products.filter(p => p.category === 'services').length;
+        }
+
+        // Filter tabs controller
+        function filterCategory(cat) {
+            currentFilter = cat;
+            document.querySelectorAll(".filter-tab").forEach(tab => {
+                if (tab.getAttribute("data-category") === cat) {
+                    tab.classList.add("active");
+                } else {
+                    tab.classList.remove("active");
+                }
+            });
+            renderProducts();
+        }
+
+        // Search inputs controller
+        function handleSearch() {
+            searchQuery = document.getElementById("searchInput").value;
+            renderProducts();
+        }
+
+        // FAQ accordion toggle
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const isActive = item.classList.contains("active");
+            document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("active"));
+            if (!isActive) {
+                item.classList.add("active");
+            }
+        }
+
+        // Open checkout modal populated with target product data
+        function openCheckout(id) {
+            const p = products.find(prod => prod.id === id);
+            if (!p) return;
+
+            activeProduct = p;
+            
+            // Set dynamic visual assets
+            document.getElementById("mImg").src = p.img;
+            document.getElementById("mCat").textContent = p.category.toUpperCase() + " MODS";
+            document.getElementById("mTitle").textContent = p.name;
+            
+            const statusLabel = document.getElementById("mStatus");
+            const statusDot = document.getElementById("mStatusDot");
+            statusLabel.textContent = p.status;
+            
+            if (p.status.toLowerCase() === 'undetected') {
+                statusLabel.style.color = 'var(--accent-green)';
+                statusDot.style.background = 'var(--accent-green)';
+                statusDot.style.boxShadow = '0 0 8px var(--accent-green)';
+            } else {
+                statusLabel.style.color = 'var(--accent-cyan)';
+                statusDot.style.background = 'var(--accent-cyan)';
+                statusDot.style.boxShadow = '0 0 8px var(--accent-cyan)';
+            }
+
+            // Set stock level badge in modal
+            const stockBadge = document.getElementById("mStock");
+            if (stockBadge) {
+                if (p.stock === 0) {
+                    stockBadge.textContent = "RESTOCKING";
+                    stockBadge.className = "p-badge status-out-of-stock";
+                    stockBadge.style.background = "rgba(255, 0, 60, 0.18)";
+                    stockBadge.style.borderColor = "#ff003c";
+                    stockBadge.style.color = "#ff003c";
+                    stockBadge.style.textShadow = "0 0 8px rgba(255, 0, 60, 0.5)";
+                    stockBadge.classList.remove("pulse-stock");
+                } else if (p.stock <= 5) {
+                    stockBadge.textContent = `ONLY ${p.stock} LEFT 🔥`;
+                    stockBadge.className = "p-badge status-critical-stock pulse-stock";
+                    stockBadge.style.background = "rgba(255, 94, 0, 0.18)";
+                    stockBadge.style.borderColor = "#ff5e00";
+                    stockBadge.style.color = "#ff5e00";
+                    stockBadge.style.textShadow = "0 0 8px rgba(255, 94, 0, 0.5)";
+                } else {
+                    stockBadge.textContent = `IN STOCK (${p.stock})`;
+                    stockBadge.className = "p-badge status-in-stock";
+                    stockBadge.style.background = "rgba(0, 255, 102, 0.12)";
+                    stockBadge.style.borderColor = "var(--accent-green)";
+                    stockBadge.style.color = "var(--accent-green)";
+                    stockBadge.style.textShadow = "0 0 8px rgba(0, 255, 102, 0.5)";
+                    stockBadge.classList.remove("pulse-stock");
+                }
+            }
+
+            // Pop features
+            const featuresList = document.getElementById("mFeatures");
+            featuresList.innerHTML = p.features.map(f => `<li>${f}</li>`).join('');
+
+            // Pop dynamic YouTube search link in modal
+            const demoBtn = document.getElementById("mDemoBtn");
+            demoBtn.href = `https://www.youtube.com/results?search_query=LEGITX+Corporation+${encodeURIComponent(p.name)}`;
+
+            // Pop plans as Custom segment cards
+            const plansGrid = document.getElementById("mPlansSegmentGrid");
+            plansGrid.innerHTML = "";
+            p.plans.forEach((plan, index) => {
+                const card = document.createElement("div");
+                card.className = "plan-segment-card" + (index === 0 ? " active" : "");
+                card.setAttribute("data-label", plan.label);
+                card.onclick = () => selectPlanSegment(plan.label);
+                card.innerHTML = `
+                    <span class="plan-seg-label">${plan.label}</span>
+                    <span class="plan-seg-price">${plan.price}</span>
+                `;
+                plansGrid.appendChild(card);
+            });
+
+            // Set default selections
+            selectedPlanLabel = p.plans[0].label;
+            document.getElementById("mUID").value = "";
+            document.getElementById("mTxID").value = "";
+
+            selectPaymentMethod("bkash");
+            updatePriceDisplay();
+
+            document.getElementById("productModal").classList.add("open");
+        }
+
+        // Custom segment selection handlers
+        function selectPlanSegment(label) {
+            selectedPlanLabel = label;
+            document.querySelectorAll(".plan-segment-card").forEach(card => {
+                if (card.getAttribute("data-label") === label) {
+                    card.classList.add("active");
+                } else {
+                    card.classList.remove("active");
+                }
+            });
+            updatePriceDisplay();
+        }
+
+        function updatePriceDisplay() {
+            if (!activeProduct) return;
+            const planObj = activeProduct.plans.find(pl => pl.label === selectedPlanLabel);
+            if (planObj) {
+                document.getElementById("mPriceVal").textContent = planObj.price;
+            }
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll(".payment-segment-btn").forEach(btn => {
+                if (btn.getAttribute("data-method") === method) {
+                    btn.classList.add("active");
+                } else {
+                    btn.classList.remove("active");
+                }
+            });
+
+            const payLabel = document.getElementById("mPayLabel");
+            const payTarget = document.getElementById("mPayTarget");
+            const payGuide = document.getElementById("mPayGuide");
+            const payBox = document.getElementById("mPayInfoBox");
+
+            if (method === "bkash") {
+                payLabel.textContent = "Send Money (Personal / Agent) to";
+                payTarget.textContent = "01323848004";
+                payGuide.textContent = "Please send the exact BDT amount of the selected plan to our bKash number above. Copy it using the 'Copy' button.";
+                payBox.style.borderColor = "var(--accent-pink)";
+                payBox.style.boxShadow = "inset 0 0 12px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 0, 127, 0.1)";
+            } else if (method === "nagad") {
+                payLabel.textContent = "Send Money (Personal) to";
+                payTarget.textContent = "01323848004";
+                payGuide.textContent = "Please send the exact BDT amount of the selected plan to our Nagad number above. Copy it using the 'Copy' button.";
+                payBox.style.borderColor = "orange";
+                payBox.style.boxShadow = "inset 0 0 12px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 162, 0, 0.1)";
+            } else if (method === "binance") {
+                payLabel.textContent = "Send USDT / Crypto via Binance Pay Email";
+                payTarget.textContent = "nasuhowladar@gmail.com";
+                payGuide.textContent = "Please send the exact crypto equivalent of the selected plan to our Binance Pay email above. Copy it using the 'Copy' button.";
+                payBox.style.borderColor = "var(--accent-cyan)";
+                payBox.style.boxShadow = "inset 0 0 12px rgba(0, 0, 0, 0.6), 0 0 10px rgba(0, 240, 255, 0.15)";
+            }
+        }
+
+        // Copy text to clipboard helper
+        function copyPaymentTarget() {
+            const copyText = document.getElementById("mPayTarget").textContent;
+            navigator.clipboard.writeText(copyText)
+                .then(() => {
+                    showToast(`📋 Copied: ${copyText}`);
+                })
+                .catch(err => {
+                    console.log("Copy failed: ", err);
+                });
+        }
+
+        // Close details modal
+        function closeModal() {
+            document.getElementById("productModal").classList.remove("open");
+            activeProduct = null;
+        }
+
+        function closeModalOnOuterClick(e) {
+            if (e.target === document.getElementById("productModal")) {
+                closeModal();
+            }
+        }
+
+        // Form submit redirecting directly to WhatsApp
+        function submitOrder() {
+            if (!activeProduct) return;
+
+            const priceVal = document.getElementById("mPriceVal").textContent;
+            const clientUID = document.getElementById("mUID").value.trim();
+            const clientTxID = document.getElementById("mTxID").value.trim();
+
+            if (!clientUID) {
+                alert("Please enter your Game UID or Discord Username to match delivery credentials.");
+                return;
+            }
+
+            if (!clientTxID) {
+                alert("Please enter the Transaction ID (TxID) or Sender Number to verify the payment.");
+                return;
+            }
+
+            // Build WhatsApp Text Invoice Message
+            let text = `🔥 *LEGITX CORPORATION STORE - NEW ORDER* 🔥\n\n`;
+            text += `*🛍️ Product:* ${activeProduct.name}\n`;
+            text += `*⚡ Plan/Duration:* ${selectedPlanLabel} (${priceVal})\n`;
+            text += `*📍 Platform:* ${activeProduct.category.toUpperCase()}\n\n`;
+            text += `*💳 Payment Method:* ${selectedPaymentMethod.toUpperCase()}\n`;
+            text += `*🔑 Transaction ID/Sender:* ${clientTxID}\n`;
+            text += `*🎮 Game UID / Discord:* ${clientUID}\n\n`;
+            text += `_Please verify my transaction and send the loader instructions + license key._`;
+
+            const encoded = encodeURIComponent(text);
+            const waNumber = "8801323848004"; // Custom user admin WhatsApp
+            const whatsappUrl = `https://wa.me/${waNumber}?text=${encoded}`;
+            
+            // Redirect to WhatsApp
+            window.open(whatsappUrl, "_blank");
+            
+            closeModal();
+            showToast("🚀 Redirecting to WhatsApp support to process your license key...");
+        }
+
+        // --- NEW HUD UTILITIES ---
+
+        // Global hotkey toggling
+        function toggleAudioHotkey() {
+            if (!audioPlayer) return;
+            const capsule = document.getElementById("audioCapsule");
+            const statusText = document.getElementById("audioStatusText");
+
+            isAudioInitialized = true;
+
+            if (audioPlayer.paused) {
+                audioPlayer.play()
+                    .then(() => {
+                        capsule.classList.add("audio-playing");
+                        statusText.textContent = "Now Playing";
+                        showToast("🎵 Music Playback Resumed [HotKey: M]");
+                        playSynthSound(600, "sine", 0.1);
+                    })
+                    .catch(err => console.log(err));
+            } else {
+                audioPlayer.pause();
+                capsule.classList.remove("audio-playing");
+                statusText.textContent = "Audio Paused";
+                showToast("🔇 Music Playback Paused [HotKey: M]");
+                playSynthSound(400, "sine", 0.1);
+            }
+        }
+
+        // Active Session User Counter Fluctuation
+        let activeUsers = 15482;
+        function updateActiveUsers() {
+            const valEl = document.getElementById("activeUsersVal");
+            if (!valEl) return;
+            const change = Math.floor(Math.random() * 9) - 4; // -4 to +4
+            activeUsers += change;
+            if (activeUsers < 15410) activeUsers = 15420;
+            if (activeUsers > 15550) activeUsers = 15540;
+            valEl.textContent = activeUsers.toLocaleString();
+        }
+        setInterval(updateActiveUsers, 4000);
+
+        // Web Audio API Synth system
+        let audioCtx = null;
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === "suspended") {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSynthSound(frequency, type = "sine", duration = 0.1, volume = 0.08) {
+            try {
+                const ctx = getAudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(frequency, ctx.currentTime);
+
+                gain.gain.setValueAtTime(volume, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {
+                // Browser blocked AudioContext
+            }
+        }
+
+        function soundHover() {
+            playSynthSound(1200, "sine", 0.04, 0.02);
+        }
+
+        function soundClick() {
+            playSynthSound(880, "triangle", 0.06, 0.05);
+            setTimeout(() => playSynthSound(1046, "triangle", 0.08, 0.04), 40);
+        }
+
+        function attachUiSounds() {
+            const items = document.querySelectorAll("button, a.community-btn, .card-buy-btn, .card-demo-btn, .payment-segment-btn, .plan-segment-card, .faq-question, .filter-tab, .dl-btn, .dl-filter-tab");
+            items.forEach(el => {
+                // Ensure duplicate listeners are not registered by removing first
+                el.removeEventListener("mouseenter", soundHover);
+                el.removeEventListener("click", soundClick);
+                
+                el.addEventListener("mouseenter", soundHover);
+                el.addEventListener("click", soundClick);
+            });
+        }
+
+        // Downloads are managed in downloads.html
+    </script>
+</body>
+</html>
